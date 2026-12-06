@@ -404,7 +404,8 @@ section{position:relative}
 
 /* ===== Author page additions ===== */
 .mark-sub{margin-left:12px;padding-left:12px;border-left:1.5px solid var(--line);font-size:.78rem;font-weight:700;color:var(--ink-2);vertical-align:2px}
-.eyebrow{font-size:.98rem;font-weight:600;color:var(--ink-2);margin-bottom:22px;max-width:34ch}
+.eyebrow{font-size:.98rem;font-weight:600;color:var(--ink-2);margin-bottom:22px;white-space:nowrap}
+@media (max-width:420px){.eyebrow{white-space:normal}}
 .hero h1{font-size:clamp(3rem, 6.4vw, 7.2rem);max-width:12ch}
 
 /* new icon motions */
@@ -549,7 +550,7 @@ section{position:relative}
 .ruler-marks span{position:absolute;top:0}
 .ruler-marks span:nth-child(2){color:var(--red);transform:translateX(-4px)}
 .stages{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,22px)}
-.stages li{border-top:4px solid var(--ink);padding-top:16px;display:flex;flex-direction:column}
+.stages > li{border-top:4px solid var(--ink);padding-top:16px;display:flex;flex-direction:column}
 .stages b{font-size:clamp(1.6rem,2.4vw,2.2rem);font-stretch:64%;font-weight:900;line-height:1}
 .stages em{font-style:normal;font-size:.88rem;font-weight:700;color:var(--ink-2);margin:6px 0 12px}
 .stages p{font-size:.98rem;color:#30333A;margin-bottom:14px}
@@ -629,7 +630,7 @@ section{position:relative}
   .mod-tab[aria-selected="true"]{background:var(--ink);color:#fff;padding-left:16px}
   .mod-tab::before{display:none}
   .stages{grid-template-columns:1fr 1fr}
-  .stages li:last-child{grid-column:1/-1}
+  .stages > li:last-child{grid-column:1/-1}
   .mach{grid-template-columns:1fr 1fr}
   .mach li:not(:nth-child(3n+1)){padding-left:0;border-left:0}
   .mach li:nth-child(even){padding-left:24px;border-left:1px solid var(--line-d)}
@@ -714,6 +715,18 @@ section{position:relative}
 .channels .k{color:var(--red)}
 .channels .d{color:#9A9DA5}
 .foot{border-color:rgba(255,255,255,.16);color:#8C9099}
+
+/* under the hood */
+.hood{list-style:none;margin:0 0 16px;padding:12px 0 0;border-top:1px solid var(--line)}
+.hood li{font-size:.9rem;font-weight:600;padding:5px 0 5px 22px;position:relative;line-height:1.3}
+.hood li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink)}
+.hood li::after{content:"";position:absolute;left:4px;top:10px;width:3px;height:7px;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.runs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.runs small{flex-basis:100%;font-size:.78rem;font-weight:700;color:var(--mute);margin-bottom:2px}
+.runs i{font-style:normal;font-size:.8rem;font-weight:700;letter-spacing:-.01em;background:var(--white);border:1px solid var(--line);border-radius:4px;padding:5px 9px;white-space:nowrap}
+.st-launch .runs i{border-color:rgba(232,67,42,.35)}
+.stages span{min-height:54px;box-sizing:border-box;display:flex;align-items:center;align-self:stretch;border-radius:14px;padding:8px 14px;line-height:1.25}
+.runs-note{margin-top:22px;font-size:.82rem;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -721,7 +734,7 @@ section{position:relative}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="mark" href="https://www.nudgecatalyst.com" aria-label="Nudge Catalyst home">[Nudge / <b>Catalyst</b>]<span class="mark-sub">Author</span></a>
+    <a class="mark" href="https://www.nudgecatalyst.com" aria-label="Nudge Catalyst home">[Nudge / <b>Catalyst</b>]</a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#story">Why now</a></li>
@@ -828,8 +841,8 @@ section{position:relative}
 <section class="roles" aria-labelledby="h-roles">
   <div class="wrap">
     <div class="roles-head">
-      <h2 id="h-roles" class="display">Not an agent. Not your publisher. Your author publicist.</h2>
-      <p>I do not sell rights or print books. I start where the contract ends, and build the demand that decides whether anyone reads it.</p>
+      <h2 id="h-roles" class="display">Your book has a publisher. You need a hype man.</h2>
+      <p>An author publicist works on your behalf, so you never have to sell your own book. I build your name as an author, not just this title. Not an agent, not your publisher: I start where the contract ends.</p>
     </div>
     <ol class="roles-row">
       <li><span class="r-when">Before the deal</span><b>Literary agent</b><p>Sells the rights and negotiates the advance.</p></li>
@@ -1077,12 +1090,13 @@ section{position:relative}
       <div class="ruler-marks" aria-hidden="true"><span style="left:0">T&minus;30</span><span style="left:33.3%">Publication</span><span style="right:0">T+60</span></div>
     </div>
     <ol class="stages">
-      <li class="st-pos"><b>Position</b><em>T&minus;30</em><p>Two working sessions on you, not the book. Settle what you will be known for.</p><span>Positioning, media kit, website live</span></li>
-      <li class="st-seed"><b>Seed</b><em>T&minus;15</em><p>Advance copies to the right readers. Press angles to the right desks.</p><span>Seeded advocates, journalist pipeline</span></li>
-      <li class="st-launch"><b>Launch</b><em>T</em><p>Coverage, reviews, episodes and posts land in the same fortnight.</p><span>One week that looks like a movement</span></li>
-      <li class="st-conv"><b>Convert</b><em>T+30</em><p>Readers become reviewers. Coverage becomes proof. Festival pitches go out with evidence.</p><span>Review volume, speaking pitches</span></li>
-      <li class="st-tr"><b>Transfer</b><em>T+60</em><p>The website, lists, relationships and playbook are handed over.</p><span>A platform, not a dependency</span></li>
+      <li class="st-pos"><b>Position</b><em>T&minus;30</em><p>Two working sessions on you, not the book. Settle what you will be known for.</p><ul class="hood"><li>Two positioning interviews</li><li>Author narrative and book hook</li><li>Bio in three lengths, media kit</li></ul><div class="runs"><small>Runs on</small><i>Author website</i><i>LinkedIn</i><i>Instagram</i><i>Media kit</i></div><span>Positioning, media kit, website live</span></li>
+      <li class="st-seed"><b>Seed</b><em>T&minus;15</em><p>Advance copies to the right readers. Press angles to the right desks.</p><ul class="hood"><li>60 to 80 advance copies placed</li><li>Angles pitched to named journalists</li><li>Podcast bookings held</li></ul><div class="runs"><small>Runs on</small><i>Bookstagram</i><i>BookTube</i><i>Book clubs</i><i>The Hindu</i><i>Mint</i><i>Scroll</i></div><span>Seeded advocates, journalist pipeline</span></li>
+      <li class="st-launch"><b>Launch</b><em>T</em><p>Coverage, reviews, episodes and posts land in the same fortnight.</p><ul class="hood"><li>Coverage and op-eds go live</li><li>Episodes released, clips cut</li><li>Store pages and front tables</li></ul><div class="runs"><small>Runs on</small><i>Spotify</i><i>YouTube</i><i>Amazon</i><i>Flipkart</i><i>Crossword</i><i>Sapna Book House</i></div><span>One week that looks like a movement</span></li>
+      <li class="st-conv"><b>Convert</b><em>T+30</em><p>Readers become reviewers. Coverage becomes proof. Festival pitches go out with evidence.</p><ul class="hood"><li>Review request sequence runs</li><li>Ratings recycled into proof</li><li>Festival and keynote pitches sent</li></ul><div class="runs"><small>Runs on</small><i>Amazon reviews</i><i>Goodreads</i><i>Jaipur Lit Fest</i><i>Bangalore Lit Fest</i><i>Kerala Lit Fest</i></div><span>Review volume, speaking pitches</span></li>
+      <li class="st-tr"><b>Transfer</b><em>T+60</em><p>The website, lists, relationships and playbook are handed over.</p><ul class="hood"><li>Media list with notes on every contact</li><li>Reader list and content library</li><li>Written playbook to run it yourself</li></ul><div class="runs"><small>Runs on</small><i>Media list</i><i>Reader list</i><i>Content library</i><i>Playbook</i></div><span>A platform, not a dependency</span></li>
     </ol>
+    <p class="runs-note">Channels and platforms are named as text to show where the work runs. No affiliation or endorsement is implied.</p>
   </div>
 </section>
 
