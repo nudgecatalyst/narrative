@@ -16,3 +16,8 @@
 
 ## Contact
 Use the form at https://www.nudgecatalyst.com/progress/
+
+## Free DIY cards on the page
+
+- Decision framework and bias audit: 22 biases and a six-step audit, as turnable cards. Each has a question to ask and an action to take. https://www.nudgecatalyst.com/progress/#decide
+- Design toolkit for people who build with AI: 23 fillable cards across scope, ground, make, check, launch, protect and multiply. https://www.nudgecatalyst.com/progress/#make
